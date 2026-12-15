@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Things Stand Today — Swaine Automation Snapshot</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; margin: 0; background: #f6f3ec; color: #222; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .sub { color: #555; margin-top: 0; }
+  .card { background: #fff; border: 1px solid #ddd5c3; border-radius: 10px; padding: 22px; margin: 22px 0; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; }
+  .tabs button { font: inherit; padding: 10px 16px; border-radius: 8px; border: 1px solid #b8ad93; background: #fff; cursor: pointer; }
+  .tabs button.on { background: #2f4f2f; color: #fff; border-color: #2f4f2f; }
+  label.q { display: block; font-weight: bold; margin: 18px 0 6px; }
+  input[type=text], input[type=email], textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; background: #fcfcf8; }
+  textarea { min-height: 54px; }
+  .opts label { display: block; font-weight: normal; margin: 4px 0; }
+  .cat { border-top: 1px solid #eee3cb; padding-top: 6px; margin-top: 14px; }
+  .cat h3 { margin: 10px 0 2px; font-size: 17px; }
+  .send { font: inherit; background: #2f4f2f; color: #fff; border: 0; padding: 13px 26px; border-radius: 8px; cursor: pointer; margin-top: 22px; font-size: 17px; }
+  .note { color: #555; font-size: 15px; }
+  .formpane { display: none; } .formpane.on { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Where Things Stand Today</h1>
+  <p class="sub">A quick automation snapshot for <span class="company-name">Swaine Asphalt Corp. (Swaine Asphalt, Paving &amp; Maintenance Company)</span> and Swaine Materials Group, <span class="company-city">Phoenix, AZ</span>.<br>
+  Prepared by Robert Banks &bull; AI Training &amp; Consulting &bull; sitrainingconsulting@gmail.com</p>
+  <p>Short and simple — name what you use today, or say &ldquo;paper,&rdquo; &ldquo;in someone&rsquo;s head,&rdquo; or &ldquo;we don&rsquo;t do that.&rdquo; Those are all good answers. There are no wrong answers: this tells us where training should start. Fill in your form below and tap <b>Submit</b> — the answers come straight back to Robert. Nothing to print, nothing to email. Your answers save on this device as you type, so you can close this page and come back to it later on the same phone or computer.</p>
+
+  <div class="tabs">
+    <button type="button" class="on" onclick="show('business',this)">Swaine Asphalt Corp</button>
+    <button type="button" onclick="show('business2',this)" id="tabbiz2">Swaine Materials Group</button>
+    <button type="button" onclick="show('madison',this)" id="tab1">Madison</button>
+    <button type="button" onclick="show('savannah',this)" id="tab2">Savannah</button>
+  </div>
+
+  <!-- ============ BUSINESS ============ -->
+  <div class="card formpane on" id="business">
+    <h2>Swaine Asphalt Corp <span class="note">(fill in once)</span></h2>
+    <form action="https://formsubmit.co/sitrainingconsulting@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Automation snapshot — BUSINESS form">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      <label class="q">Company name</label>
+      <input type="text" name="Company name" id="biz-company">
+      <div id="cats"></div>
+      <label class="q">Computers in the office — how many, and who uses them?</label>
+      <textarea name="Office computers"></textarea>
+      <label class="q">Is the internet / Wi-Fi in the office reliable?</label>
+      <div class="opts">
+        <label><input type="radio" name="Wi-Fi reliability" value="Yes"> Yes</label>
+        <label><input type="radio" name="Wi-Fi reliability" value="Mostly"> Mostly</label>
+        <label><input type="radio" name="Wi-Fi reliability" value="It is a problem"> It is a problem</label>
+      </div>
+      <label class="q">Your name (who filled this in)</label>
+      <input type="text" name="Filled in by">
+      <button class="send" type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ============ BUSINESS 2 ============ -->
+  <div class="card formpane" id="business2">
+    <h2>Swaine Materials Group <span class="note">(fill in once)</span></h2>
+    <form action="https://formsubmit.co/sitrainingconsulting@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Automation snapshot — BUSINESS form (Swaine Materials Group)">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      <label class="q">Company name</label>
+      <input type="text" name="Company name" id="biz2-company">
+      <div id="cats2"></div>
+      <label class="q">Computers in the office — how many, and who uses them?</label>
+      <textarea name="Office computers"></textarea>
+      <label class="q">Is the internet / Wi-Fi in the office reliable?</label>
+      <div class="opts">
+        <label><input type="radio" name="Wi-Fi reliability" value="Yes"> Yes</label>
+        <label><input type="radio" name="Wi-Fi reliability" value="Mostly"> Mostly</label>
+        <label><input type="radio" name="Wi-Fi reliability" value="It is a problem"> It is a problem</label>
+      </div>
+      <label class="q">Your name (who filled this in)</label>
+      <input type="text" name="Filled in by">
+      <button class="send" type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ============ PERSONAL TEMPLATE (x2 via JS clone) ============ -->
+  <div class="card formpane" id="madison"></div>
+  <div class="card formpane" id="savannah"></div>
+
+  <p class="note">Thank you — that is all we need for a start. The detailed questions come later, together, once we know where things stand. — Robert Banks</p>
+</div>
+
+
+<script>
+// ===== CLIENT CONFIG: change names here, or in the link itself (?company=&city=&p1=&p2=) =====
+var q = new URLSearchParams(location.search);
+var CFG = {
+  company: q.get('company') || 'Swaine Asphalt Corp. (Swaine Asphalt, Paving & Maintenance Company)',
+  city:    q.get('city')    || 'Phoenix, AZ',
+  p1:      q.get('p1')      || 'Madison',
+  p2:      q.get('p2')      || 'Savannah',
+  company2: q.get('company2') || 'Swaine Materials Group'
+};
+document.querySelectorAll('.company-name').forEach(function(e){ e.textContent = CFG.company; });
+document.querySelectorAll('.company-city').forEach(function(e){ e.textContent = CFG.city; });
+document.getElementById('tab1').textContent = CFG.p1;
+document.getElementById('tab2').textContent = CFG.p2;
+var bc = document.getElementById('biz-company'); if (bc) bc.value = CFG.company;
+var b2 = document.getElementById('biz2-company'); if (b2) b2.value = CFG.company2;
+var tb2 = document.getElementById('tabbiz2'); if (tb2) tb2.textContent = CFG.company2;
+</script>
+<script>
+var CATS = ["Accounting & bookkeeping","Invoicing & getting paid","Payroll","Email (business)",
+"Job tracking — where a job lives, from first call to done","Estimating & quotes",
+"Job costing — knowing whether a job made money","Scheduling crews & jobs",
+"Calendar & appointments — the schedule everyone works from","Customer list & contacts",
+"Files & documents — where they are kept","Website & social media (Facebook, etc.)",
+"Phones — office and out in the field","Anything else done on a computer"];
+function fillCats(elid){ var c = document.getElementById(elid); if(!c) return;
+CATS.forEach(function(cat){
+  var d = document.createElement('div'); d.className = 'cat';
+  d.innerHTML = '<h3>'+cat+'</h3>' +
+   '<label class="q">What do you use? (name the software — or paper / in someone&rsquo;s head / we don&rsquo;t do this)</label>' +
+   '<textarea name="'+cat+' — what they use"></textarea>' +
+   '<label class="q">What is it used for, and who uses it?</label>' +
+   '<textarea name="'+cat+' — used for / who"></textarea>';
+  c.appendChild(d);
+}); }
+fillCats('cats'); fillCats('cats2');
+
+var TOOLS = ["ChatGPT","Claude","Google AI Search / Gemini","Microsoft Copilot","Meta AI (Facebook / Instagram / WhatsApp)","Muse"];
+function personal(id, name){
+  var el = document.getElementById(id);
+  var h = '<h2>'+name+' <span class="note">(personal)</span></h2>' +
+  '<form action="https://formsubmit.co/sitrainingconsulting@gmail.com" method="POST">' +
+  '<input type="hidden" name="_subject" value="Swaine automation snapshot — '+name.toUpperCase()+' personal form">' +
+  '<input type="hidden" name="_template" value="table">' +
+  '<input type="text" name="_honey" style="display:none">' +
+  '<label class="q">Name: '+name+' </label><input type="text" name="Last name" placeholder="Your last name">' +
+  '<label class="q">Your job title</label><input type="text" name="Job title">' +
+  '<label class="q">What are you responsible for — the things that land on you, and would pile up if you were away for a week?</label><textarea name="Responsibilities"></textarea>' +
+  '<label class="q">Which parts of the business run through you? (For example: money and invoicing, scheduling, customers, crews, estimating, paperwork)</label><textarea name="Parts that run through me"></textarea>' +
+  '<label class="q">Do you have a computer at home?</label><div class="opts">' +
+  ['Desktop','Laptop','Tablet only','No computer at home'].map(function(o){return '<label><input type="radio" name="Home computer" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">What do you use it for?</label><div class="opts">' +
+  ['Email','Banking & bills','Shopping','Photos','Documents & letters','Kids / school','Work from home','Hardly ever use it'].map(function(o){return '<label><input type="checkbox" name="Home computer uses" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">Internet at home</label><div class="opts">' +
+  ['Yes — home Wi-Fi','Only through my phone','No internet at home'].map(function(o){return '<label><input type="radio" name="Internet at home" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">Your phone</label><div class="opts">' +
+  ['iPhone','Android'].map(function(o){return '<label><input type="radio" name="Phone type" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">What do you use your phone for most?</label><div class="opts">' +
+  ['Calls & texts','Email','Photos','Banking','Maps & directions','Social media','Job photos & messages','Looking things up'].map(function(o){return '<label><input type="checkbox" name="Phone uses" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">Home finances — how do you keep track?</label><div class="opts">' +
+  ['A program or app','Spreadsheet','Paper','My bank\u2019s app only','I don\u2019t really track it'].map(function(o){return '<label><input type="radio" name="Home finances" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">Program or app name, if any</label><input type="text" name="Home finance program">' +
+  '<label class="q">How do you keep your personal calendar?</label><div class="opts">' +
+  ['On my phone (Apple / Google / other)','Paper planner','Wall calendar at home','In my head','Someone else keeps track for me'].map(function(o){return '<label><input type="radio" name="Personal calendar" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">Is your calendar shared with anyone who can see it or add to it? Who?</label><input type="text" name="Calendar shared with">' +
+  '<label class="q">Work and personal appointments</label><div class="opts">' +
+  ['Same calendar','Separate calendars','I don\u2019t really keep a work one'].map(function(o){return '<label><input type="radio" name="Work vs personal calendar" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">Who mostly decides what is on your day — you, the office, your family?</label><input type="text" name="Who decides my day">' +
+  '<label class="q">What goes wrong with your schedule most often?</label><div class="opts">' +
+  ['Forgetting something','Double-booking','Family things slipping','Nothing much — it works'].map(function(o){return '<label><input type="radio" name="Schedule problems" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">AI tools — how often do you use each?</label>';
+  TOOLS.forEach(function(t){
+    h += '<label class="q" style="font-weight:normal">'+t+'</label><div class="opts">' +
+    ['Never','Tried it once or twice','Sometimes','Most days'].map(function(o){return '<label><input type="radio" name="AI: '+t+'" value="'+o+'"> '+o+'</label>'}).join('') + '</div>';
+  });
+  h += '<label class="q">Outside work, what takes up most of your time?</label><div class="opts">' +
+  ['Replying to texts','Replying to emails','Appointments & schedules','Planning trips & family things','Writing messages & cards','Looking things up','Meal planning','Paperwork & bills'].map(function(o){return '<label><input type="checkbox" name="Time takers" value="'+o+'"> '+o+'</label>'}).join('') + '</div>' +
+  '<label class="q">One thing you would like help with, if AI could do it</label><textarea name="One thing I want help with"></textarea>' +
+  '<button class="send" type="submit">Submit</button></form>';
+  el.innerHTML = h;
+}
+personal('madison', CFG.p1);
+personal('savannah', CFG.p2);
+
+function show(id, btn){
+  document.querySelectorAll('.formpane').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+}
+</script>
+
+<script>
+// ===== Autosave: answers persist on THIS device per form; cleared on submit =====
+(function(){
+  var KEY = 'snap:' + location.search + ':';
+  function paneOf(el){ var p = el.closest('.formpane'); return p ? p.id : 'x'; }
+  function saveField(el){
+    if (!el.name) return;
+    var k = KEY + paneOf(el) + ':' + el.name;
+    try {
+      if (el.type === 'checkbox' || el.type === 'radio') localStorage.setItem(k, el.checked ? el.value : '');
+      else localStorage.setItem(k, el.value);
+    } catch(e){}
+  }
+  function restore(){
+    document.querySelectorAll('input, textarea').forEach(function(el){
+      if (!el.name || el.type === 'hidden') return;
+      var k = KEY + paneOf(el) + ':' + el.name;
+      var v; try { v = localStorage.getItem(k); } catch(e){}
+      if (v === null || v === undefined) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = (el.value === v);
+      else if (!el.value) el.value = v;
+      grow(el);
+    });
+  }
+  function grow(el){ if (el.tagName === 'TEXTAREA'){ el.style.height = 'auto'; el.style.height = (el.scrollHeight + 4) + 'px'; } }
+  document.addEventListener('input', function(e){ saveField(e.target); grow(e.target); });
+  document.addEventListener('change', function(e){ saveField(e.target); });
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit', function(){
+      var pane = f.closest('.formpane'); if (!pane) return;
+      var pre = KEY + pane.id + ':';
+      try { for (var i = localStorage.length - 1; i >= 0; i--){ var k = localStorage.key(i); if (k && k.indexOf(pre) === 0) localStorage.removeItem(k); } } catch(e){}
+    });
+  });
+  restore();
+  document.querySelectorAll('textarea').forEach(grow);
+  // Deep link: ?tab=business|madison|savannah opens that tab first
+  var t = new URLSearchParams(location.search).get('tab');
+  if (t && document.getElementById(t)) {
+    var btns = document.querySelectorAll('.tabs button');
+    var map = { business: 0, business2: 1, madison: 2, savannah: 3 };
+    if (map[t] !== undefined && btns[map[t]]) show(t, btns[map[t]]);
+  }
+})();
+</script>
+</body>
+</html>
