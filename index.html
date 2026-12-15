@@ -29,11 +29,12 @@
   <h1>Where Things Stand Today</h1>
   <p class="sub">A quick automation snapshot for <span class="company-name">Swaine Asphalt Corp. (Swaine Asphalt, Paving &amp; Maintenance Company)</span> and Swaine Materials Group, <span class="company-city">Phoenix, AZ</span>.<br>
   Prepared by Robert Banks &bull; AI Training &amp; Consulting &bull; sitrainingconsulting@gmail.com</p>
-  <p>Short and simple — name what you use today, or say &ldquo;paper,&rdquo; &ldquo;in someone&rsquo;s head,&rdquo; or &ldquo;we don&rsquo;t do that.&rdquo; Those are all good answers. There are no wrong answers: this tells us where training should start. Fill in your form below and tap <b>Submit</b> — the answers come straight back to Robert. Nothing to print, nothing to email. Your answers save on this device as you type, so you can close this page and come back to it later on the same phone or computer.</p>
+  <p>Short and simple — for each company, just name the computer systems and software you use today and what each one is for, in general terms. Tom, there is a short goals form with your name on it. Madison and Savannah, your own short forms ask about your work and how you use AI today. There are no wrong answers: this tells us where training should start. Fill in your form below and tap <b>Submit</b> — the answers come straight back to Robert. Nothing to print, nothing to email. Your answers save on this device as you type, so you can close this page and come back to it later on the same phone or computer.</p>
 
   <div class="tabs">
     <button type="button" class="on" onclick="show('business',this)">Swaine Asphalt Corp</button>
     <button type="button" onclick="show('business2',this)" id="tabbiz2">Swaine Materials Group</button>
+    <button type="button" onclick="show('tom',this)" id="tabowner">Tom</button>
     <button type="button" onclick="show('madison',this)" id="tab1">Madison</button>
     <button type="button" onclick="show('savannah',this)" id="tab2">Savannah</button>
   </div>
@@ -47,9 +48,12 @@
       <input type="text" name="_honey" style="display:none">
       <label class="q">Company name</label>
       <input type="text" name="Company name" id="biz-company">
-      <div id="cats"></div>
-      <label class="q">Computers in the office — how many, and who uses them?</label>
-      <textarea name="Office computers"></textarea>
+      <label class="q">Computer systems — what kinds do you have (desktops, laptops, tablets, phones used for work), how many of each, and who uses them?</label>
+      <textarea name="Computer systems"></textarea>
+      <p class="note">Now the software. List the programs and apps this company runs on — for example accounting, email, estimating, scheduling, job tracking, file storage, the website. One per block, in general terms: what it is, what it is used for, and who uses it. Leave the rest blank if you run out.</p>
+      <div id="sw"></div>
+      <label class="q">Anything else about your computers or software we should know?</label>
+      <textarea name="Anything else — computers/software"></textarea>
       <label class="q">Is the internet / Wi-Fi in the office reliable?</label>
       <div class="opts">
         <label><input type="radio" name="Wi-Fi reliability" value="Yes"> Yes</label>
@@ -71,9 +75,12 @@
       <input type="text" name="_honey" style="display:none">
       <label class="q">Company name</label>
       <input type="text" name="Company name" id="biz2-company">
-      <div id="cats2"></div>
-      <label class="q">Computers in the office — how many, and who uses them?</label>
-      <textarea name="Office computers"></textarea>
+      <label class="q">Computer systems — what kinds do you have (desktops, laptops, tablets, phones used for work), how many of each, and who uses them?</label>
+      <textarea name="Computer systems"></textarea>
+      <p class="note">Now the software. List the programs and apps this company runs on — for example accounting, email, scale or load tracking, scheduling, file storage, the website. One per block, in general terms: what it is, what it is used for, and who uses it. Leave the rest blank if you run out.</p>
+      <div id="sw2"></div>
+      <label class="q">Anything else about your computers or software we should know?</label>
+      <textarea name="Anything else — computers/software"></textarea>
       <label class="q">Is the internet / Wi-Fi in the office reliable?</label>
       <div class="opts">
         <label><input type="radio" name="Wi-Fi reliability" value="Yes"> Yes</label>
@@ -82,6 +89,28 @@
       </div>
       <label class="q">Your name (who filled this in)</label>
       <input type="text" name="Filled in by">
+      <button class="send" type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ============ OWNER GOALS (Tom) ============ -->
+  <div class="card formpane" id="tom">
+    <h2>Tom <span class="note">(owner goals)</span></h2>
+    <form action="https://formsubmit.co/sitrainingconsulting@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Automation snapshot — TOM owner goals form">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none">
+      <label class="q">Name: Tom </label><input type="text" name="Last name" placeholder="Your last name">
+      <label class="q">What are your top goals for the business over the next one to three years?</label>
+      <textarea name="Top goals — next 1 to 3 years"></textarea>
+      <label class="q">What parts of running the business take most of your time?</label>
+      <textarea name="What takes most of my time"></textarea>
+      <label class="q">If AI could take three things off your plate, what would they be?</label>
+      <textarea name="Three things AI could take off my plate"></textarea>
+      <label class="q">What does success look like a year from now?</label>
+      <textarea name="Success a year from now"></textarea>
+      <label class="q">What worries you, if anything, about bringing AI into the business?</label>
+      <textarea name="Worries about AI"></textarea>
       <button class="send" type="submit">Submit</button>
     </form>
   </div>
@@ -102,7 +131,8 @@ var CFG = {
   city:    q.get('city')    || 'Phoenix, AZ',
   p1:      q.get('p1')      || 'Madison',
   p2:      q.get('p2')      || 'Savannah',
-  company2: q.get('company2') || 'Swaine Materials Group'
+  company2: q.get('company2') || 'Swaine Materials Group',
+  owner:   q.get('owner')   || 'Tom'
 };
 document.querySelectorAll('.company-name').forEach(function(e){ e.textContent = CFG.company; });
 document.querySelectorAll('.company-city').forEach(function(e){ e.textContent = CFG.city; });
@@ -111,25 +141,22 @@ document.getElementById('tab2').textContent = CFG.p2;
 var bc = document.getElementById('biz-company'); if (bc) bc.value = CFG.company;
 var b2 = document.getElementById('biz2-company'); if (b2) b2.value = CFG.company2;
 var tb2 = document.getElementById('tabbiz2'); if (tb2) tb2.textContent = CFG.company2;
+var tow = document.getElementById('tabowner'); if (tow) tow.textContent = CFG.owner;
 </script>
 <script>
-var CATS = ["Accounting & bookkeeping","Invoicing & getting paid","Payroll","Email (business)",
-"Job tracking — where a job lives, from first call to done","Estimating & quotes",
-"Job costing — knowing whether a job made money","Scheduling crews & jobs",
-"Calendar & appointments — the schedule everyone works from","Customer list & contacts",
-"Files & documents — where they are kept","Website & social media (Facebook, etc.)",
-"Phones — office and out in the field","Anything else done on a computer"];
-function fillCats(elid){ var c = document.getElementById(elid); if(!c) return;
-CATS.forEach(function(cat){
-  var d = document.createElement('div'); d.className = 'cat';
-  d.innerHTML = '<h3>'+cat+'</h3>' +
-   '<label class="q">What do you use? (name the software — or paper / in someone&rsquo;s head / we don&rsquo;t do this)</label>' +
-   '<textarea name="'+cat+' — what they use"></textarea>' +
-   '<label class="q">What is it used for, and who uses it?</label>' +
-   '<textarea name="'+cat+' — used for / who"></textarea>';
-  c.appendChild(d);
-}); }
-fillCats('cats'); fillCats('cats2');
+function fillSoftware(elid){ var c = document.getElementById(elid); if(!c) return;
+  for (var i = 1; i <= 8; i++){
+    var d = document.createElement('div'); d.className = 'cat';
+    d.innerHTML = '<h3>Software ' + i + '</h3>' +
+     '<label class="q">Program or app name — and the version or edition, if you know it (for example, Online or Desktop)</label>' +
+     '<input type="text" name="Software ' + i + ' — name/version">' +
+     '<label class="q">What is it used for?</label>' +
+     '<textarea name="Software ' + i + ' — used for"></textarea>' +
+     '<label class="q">Who uses it?</label>' +
+     '<input type="text" name="Software ' + i + ' — who uses it">';
+    c.appendChild(d);
+  } }
+fillSoftware('sw'); fillSoftware('sw2');
 
 var TOOLS = ["ChatGPT","Claude","Google AI Search / Gemini","Microsoft Copilot","Meta AI (Facebook / Instagram / WhatsApp)","Muse"];
 function personal(id, name){
@@ -226,7 +253,7 @@ function show(id, btn){
   var t = new URLSearchParams(location.search).get('tab');
   if (t && document.getElementById(t)) {
     var btns = document.querySelectorAll('.tabs button');
-    var map = { business: 0, business2: 1, madison: 2, savannah: 3 };
+    var map = { business: 0, business2: 1, tom: 2, madison: 3, savannah: 4 };
     if (map[t] !== undefined && btns[map[t]]) show(t, btns[map[t]]);
   }
 })();
