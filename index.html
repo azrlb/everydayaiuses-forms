@@ -29,12 +29,13 @@
   <h1>Where Things Stand Today</h1>
   <p class="sub">A quick automation snapshot for <span class="company-name">Swaine Asphalt Corp. (Swaine Asphalt, Paving &amp; Maintenance Company)</span> and Swaine Materials Group, <span class="company-city">Phoenix, AZ</span>.<br>
   Prepared by Robert Banks &bull; AI Training &amp; Consulting &bull; sitrainingconsulting@gmail.com</p>
-  <p>Short and simple — for each company, just name the computer systems and software you use today and what each one is for, in general terms. Tom, there is a short goals form with your name on it. Madison and Savannah, your own short forms ask about your work and how you use AI today. There are no wrong answers: this tells us where training should start. Fill in your form below and tap <b>Submit</b> — the answers come straight back to Robert. Nothing to print, nothing to email. Your answers save on this device as you type, so you can close this page and come back to it later on the same phone or computer.</p>
+  <p>Short and simple — for each company, just name the computer systems and software you use today and what each one is for, in general terms. Tom, there is a short goals form with your name on it, and a short personal form like Madison's and Savannah's. Madison and Savannah, your own short forms ask about your work and how you use AI today. There are no wrong answers: this tells us where training should start. Fill in your form below and tap <b>Submit</b> — the answers come straight back to Robert. Nothing to print, nothing to email. Your answers save on this device as you type, so you can close this page and come back to it later on the same phone or computer.</p>
 
   <div class="tabs">
     <button type="button" class="on" onclick="show('business',this)">Swaine Asphalt Corp</button>
     <button type="button" onclick="show('business2',this)" id="tabbiz2">Swaine Materials Group</button>
     <button type="button" onclick="show('tom',this)" id="tabowner">Tom</button>
+    <button type="button" onclick="show('tompersonal',this)" id="tab3">Tom — personal</button>
     <button type="button" onclick="show('madison',this)" id="tab1">Madison</button>
     <button type="button" onclick="show('savannah',this)" id="tab2">Savannah</button>
   </div>
@@ -115,7 +116,8 @@
     </form>
   </div>
 
-  <!-- ============ PERSONAL TEMPLATE (x2 via JS clone) ============ -->
+  <!-- ============ PERSONAL TEMPLATE (x3 via JS clone) ============ -->
+  <div class="card formpane" id="tompersonal"></div>
   <div class="card formpane" id="madison"></div>
   <div class="card formpane" id="savannah"></div>
 
@@ -202,6 +204,7 @@ function personal(id, name){
   '<button class="send" type="submit">Submit</button></form>';
   el.innerHTML = h;
 }
+personal('tompersonal', CFG.owner);
 personal('madison', CFG.p1);
 personal('savannah', CFG.p2);
 
@@ -249,11 +252,11 @@ function show(id, btn){
   });
   restore();
   document.querySelectorAll('textarea').forEach(grow);
-  // Deep link: ?tab=business|madison|savannah opens that tab first
+  // Deep link: ?tab=business|tompersonal|madison|savannah opens that tab first
   var t = new URLSearchParams(location.search).get('tab');
   if (t && document.getElementById(t)) {
     var btns = document.querySelectorAll('.tabs button');
-    var map = { business: 0, business2: 1, tom: 2, madison: 3, savannah: 4 };
+    var map = { business: 0, business2: 1, tom: 2, tompersonal: 3, madison: 4, savannah: 5 };
     if (map[t] !== undefined && btns[map[t]]) show(t, btns[map[t]]);
   }
 })();
